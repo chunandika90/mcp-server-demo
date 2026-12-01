@@ -1,6 +1,6 @@
 # mcp-server-demo
 
-A small [Model Context Protocol](https://modelcontextprotocol.io) server that runs: nine tools over a sample shop database (catalog, orders, sales report), API key auth, per-key scopes, a daily cost quota, rate limits and an audit log. It speaks stdio for local hosts and Streamable HTTP for remote ones, ships with a Dockerfile and a VPS install script (Caddy + systemd), and has unit and integration tests that run in CI.
+A small [Model Context Protocol](https://modelcontextprotocol.io) server that runs: nine tools over a sample shop database (catalog, orders, sales report), API key auth, per-key scopes, a daily cost quota, rate limits and an audit log. It speaks stdio for local hosts and Streamable HTTP for remote ones, ships with a Dockerfile and a VPS install script (Caddy + systemd), and has unit and integration tests (43, all passing locally).
 
 Built on the official TypeScript SDK v2 (`@modelcontextprotocol/server` 2.4) and the 2026-07-28 protocol revision. Clients on the 2025 revisions are still served; a test covers both.
 
@@ -110,7 +110,7 @@ npm test
 
 43 tests, about 1 second. Unit tests cover the rate limiter, the quota (limit, refund, UTC day rollover), key hashing and revocation, and the order logic (stock, rollback on a short line, cancel rules, report totals). Integration tests drive the server through a real MCP client: in-process over `fetch`, and as child processes over stdio and a real HTTP socket. They check 401 on missing or revoked keys, scope-based tool lists, every tool's output, quota refusal, 429 with `Retry-After`, audit rows, and the Host/Origin guards.
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs typecheck, tests and build on Node 22, then builds the Docker image and checks that the container answers `/healthz`.
+A GitHub Actions workflow (typecheck, tests and build on Node 22, then a Docker build and a `/healthz` check on the container) is written but not yet in this repository, so CI has not run. Until it is added, the results above are from local runs.
 
 ## Docker
 
@@ -120,7 +120,7 @@ docker run -p 3000:3000 -v mcp-data:/data mcp-server-demo
 docker exec -it <container> node dist/cli.js create --name laptop
 ```
 
-The image runs as the `node` user and keeps the database in the `/data` volume. Docker was not installed on the machine this was written on, so the image is built and checked in CI only.
+The image runs as the `node` user and keeps the database in the `/data` volume. Docker was not installed on the machine this was written on, so the image has not been built yet; the CI workflow will build and check it once it is added.
 
 ## Deploy on a VPS
 
