@@ -1,0 +1,35 @@
+{
+  "name": "mcp-server-demo",
+  "version": "1.0.0",
+  "description": "A small MCP server with API keys, daily quotas, rate limits and an audit log, over stdio and Streamable HTTP.",
+  "scripts": {
+    "build": "tsc -p .",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "dev": "tsx src/http.ts",
+    "start": "node dist/http.js",
+    "stdio": "tsx src/stdio.ts",
+    "keys": "tsx src/cli.ts",
+    "test": "vitest run",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "better-sqlite3": "^13.2.0",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  }
+}

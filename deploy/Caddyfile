@@ -1,0 +1,21 @@
+# Replace mcp.example.com with your domain. Caddy gets and renews the TLS certificate.
+mcp.example.com {
+	encode gzip
+
+	# Only the MCP endpoint and the health check are public.
+	@app path /mcp /healthz
+	handle @app {
+		reverse_proxy 127.0.0.1:3000 {
+			# Stream SSE responses as they are written.
+			flush_interval -1
+		}
+	}
+	handle {
+		respond 404
+	}
+
+	log {
+		output file /var/log/caddy/mcp-access.log
+		format json
+	}
+}

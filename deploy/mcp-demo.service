@@ -1,0 +1,33 @@
+[Unit]
+Description=MCP server demo (Streamable HTTP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/mcp-demo
+EnvironmentFile=/etc/mcp-demo.env
+ExecStart=/usr/bin/node dist/http.js
+Restart=on-failure
+RestartSec=3
+
+# Unprivileged system user created by install.sh; only /var/lib/mcp-demo is writable.
+User=mcp-demo
+Group=mcp-demo
+StateDirectory=mcp-demo
+StateDirectoryMode=0750
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
